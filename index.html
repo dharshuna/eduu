@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPath – Your Career Companion</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-item" onclick="showPage('homePage')">🏠</div>
+    <div class="sidebar-item" onclick="showPage('careerPage')">🎓</div>
+    <div class="sidebar-item" onclick="showPage('interviewPage')">📝</div>
+    <div class="sidebar-item" onclick="showPage('competitionPage')">🏆</div>
+    <div class="sidebar-item" onclick="showPage('mentorshipPage')">👩‍🏫</div>
+    <div class="sidebar-item" onclick="showPage('aiAssistantPage')">💬</div>
+    <div class="sidebar-item" onclick="showPage('goalsPage')">🎯</div>
+    <div class="sidebar-item" onclick="showPage('reportsPage')">📑</div>
+    <div class="sidebar-item" onclick="showPage('settingsPage')">⚙️</div>
+</div>
+
+<!-- Pages -->
+<div class="pages">
+
+<!-- Welcome Page -->
+<div id="welcomePage" class="page active">
+    <div class="welcome-hero">
+        <h1>Welcome to EduPath</h1>
+        <p>Your Personalized Career Companion</p>
+        <button onclick="showPage('authPage')">Get Started</button>
+    </div>
+</div>
+
+<!-- Login/Signup Page -->
+<div id="authPage" class="page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Login</h2>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <div class="error-msg" id="loginError"></div>
+            <button onclick="login()">Login</button>
+            <div class="toggle-auth" onclick="toggleAuth('signup')">Don't have an account? Sign Up</div>
+        </div>
+    </div>
+</div>
+
+<div id="signupPage" class="page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Sign Up</h2>
+            <input type="text" id="signupName" placeholder="Full Name">
+            <input type="email" id="signupEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <input type="password" id="signupConfirm" placeholder="Confirm Password">
+            <select id="signupRole">
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="mentor">Mentor</option>
+                <option value="admin">Admin</option>
+            </select>
+            <div class="error-msg" id="signupError"></div>
+            <button onclick="signup()">Sign Up</button>
+            <div class="toggle-auth" onclick="toggleAuth('login')">Already have an account? Login</div>
+        </div>
+    </div>
+</div>
+
+<!-- Home Page -->
+<div id="homePage" class="page">
+    <div class="home-body">
+        <div class="home-header">
+            <h1>EduPath</h1>
+            <p>"Explore your strengths, unlock your potential, achieve your dream career."</p>
+        </div>
+        <div class="cards-container">
+            <div class="glass-card" onclick="showPage('careerPage')">
+                <i class="fa-solid fa-graduation-cap fa-2x"></i>
+                <h3>Career Guidance</h3>
+                <p>Take quizzes, get AI suggestions, and explore government colleges.</p>
+            </div>
+            <div class="glass-card" onclick="showPage('interviewPage')">
+                <i class="fa-solid fa-microphone fa-2x"></i>
+                <h3>Interview Prep</h3>
+                <p>Practice aptitude, coding, interviews with VR/voice modes and tests.</p>
+            </div>
+            <div class="glass-card" onclick="showPage('competitionPage')">
+                <i class="fa-solid fa-trophy fa-2x"></i>
+                <h3>Competitions</h3>
+                <p>Find hackathons, scholarships, internships, and challenges.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Career Guidance Page -->
+<div id="careerPage" class="page">
+    <div class="home-header">
+        <h2>Career Guidance</h2>
+        <p>Select the path that suits you and discover courses, colleges, and opportunities.</p>
+    </div>
+    <div class="cards-container">
+        <div class="glass-card" onclick="startCareerQuiz()">
+            <h3>Start Quiz</h3>
+            <p>Answer a few questions to discover suitable career paths.</p>
+        </div>
+        <div class="glass-card" onclick="showPage('careerAIPage')">
+            <h3>AI Suggestions</h3>
+            <p>View AI-recommended courses based on your quiz results.</p>
+        </div>
+        <div class="glass-card" onclick="showPage('govtCollegePage')">
+            <h3>Government College Directory</h3>
+            <p>Explore colleges offering the courses suggested for you.</p>
+        </div>
+    </div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Career Quiz Page -->
+<div id="careerQuizPage" class="page">
+    <h2>Career Quiz</h2>
+    <p>Answer honestly to get accurate course suggestions. Timer: <span id="quizTimer">60</span> sec per question.</p>
+    <div id="quizContainer"></div>
+    <button class="back-btn" onclick="showPage('careerPage')">← Back</button>
+</div>
+
+<!-- AI Suggestions Page -->
+<div id="careerAIPage" class="page">
+    <h2>AI Suggestions</h2>
+    <div id="aiSuggestionList"></div>
+    <button class="back-btn" onclick="showPage('careerPage')">← Back</button>
+</div>
+
+<!-- Government College Page -->
+<div id="govtCollegePage" class="page">
+    <h2>Government Colleges</h2>
+    <div id="collegeList"></div>
+    <button class="back-btn" onclick="showPage('careerPage')">← Back</button>
+</div>
+
+<!-- Interview Prep Page -->
+<div id="interviewPage" class="page">
+    <h2>Interview Preparation</h2>
+    <div class="cards-container">
+        <div class="glass-card" onclick="showPage('aptitudePage')">Aptitude Practice</div>
+        <div class="glass-card" onclick="showPage('codingPage')">Coding Practice</div>
+        <div class="glass-card" onclick="showPage('interviewModePage')">Interviews</div>
+        <div class="glass-card" onclick="showPage('dailyTestPage')">Daily Test</div>
+        <div class="glass-card" onclick="showPage('weeklyTestPage')">Weekly Test</div>
+    </div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Aptitude Page -->
+<div id="aptitudePage" class="page">
+    <h2>Aptitude Practice</h2>
+    <div id="aptitudeTopics"></div>
+    <button class="back-btn" onclick="showPage('interviewPage')">← Back</button>
+</div>
+
+<!-- Coding Page -->
+<div id="codingPage" class="page">
+    <h2>Coding Practice</h2>
+    <div id="codingTopics"></div>
+    <button class="back-btn" onclick="showPage('interviewPage')">← Back</button>
+</div>
+
+<!-- Interview Mode Page -->
+<div id="interviewModePage" class="page">
+    <h2>Interview Mode</h2>
+    <div class="cards-container">
+        <div class="glass-card" onclick="alert('Voice interview mode (placeholder)')">Simple Mode (Voice)</div>
+        <div class="glass-card" onclick="alert('VR interview mode (placeholder)')">VR Mode</div>
+    </div>
+    <button class="back-btn" onclick="showPage('interviewPage')">← Back</button>
+</div>
+
+<!-- Daily Test Page -->
+<div id="dailyTestPage" class="page">
+    <h2>Daily Test (Aptitude + Coding)</h2>
+    <div id="dailyTestList"></div>
+    <button class="back-btn" onclick="showPage('interviewPage')">← Back</button>
+</div>
+
+<!-- Weekly Test Page -->
+<div id="weeklyTestPage" class="page">
+    <h2>Weekly Test (Aptitude + Coding + Interview)</h2>
+    <div id="weeklyTestList"></div>
+    <button class="back-btn" onclick="showPage('interviewPage')">← Back</button>
+</div>
+
+<!-- Competition Page -->
+<div id="competitionPage" class="page">
+    <h2>Competitions & Opportunities</h2>
+    <div id="competitionList"></div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Mentorship Page -->
+<div id="mentorshipPage" class="page">
+    <h2>Mentorship</h2>
+    <div id="mentorList"></div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- AI Assistant Page -->
+<div id="aiAssistantPage" class="page">
+    <h2>AI Assistant</h2>
+    <div id="chatContainer">
+        <div id="chatLog"></div>
+        <input type="text" id="chatInput" placeholder="Ask me about careers...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Goals Page -->
+<div id="goalsPage" class="page">
+    <h2>🎯 Goals</h2>
+    <div id="goalList"></div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Reports Page -->
+<div id="reportsPage" class="page">
+    <h2>📑 Reports</h2>
+    <div id="reportList"></div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<!-- Settings Page -->
+<div id="settingsPage" class="page">
+    <h2>⚙️ Settings</h2>
+    <div class="cards-container">
+        <div class="glass-card" onclick="editProfile()">Edit Profile</div>
+        <div class="glass-card" onclick="toggleTheme()">Toggle Light/Dark</div>
+        <div class="glass-card" onclick="alert('Change Password placeholder')">Change Password</div>
+        <div class="glass-card" onclick="alert('Notification Settings placeholder')">Notification Settings</div>
+        <div class="glass-card" onclick="alert('Privacy Settings placeholder')">Privacy Settings</div>
+    </div>
+    <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
